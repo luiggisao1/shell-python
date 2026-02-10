@@ -25,6 +25,8 @@ def main():
                             print(f"{command} is {path}/{command}")
                             return
                     print(f"{command}: not found")
+                else:
+                    return
         elif input_command == "exit":
             return
         else:
