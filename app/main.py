@@ -20,11 +20,14 @@ def main():
                 path_string = os.environ.get("PATH")
                 if path_string:
                     paths = path_string.split(os.pathsep)
+                    found = False
                     for path in paths:
                         if os.access(path + f"/{command}", os.X_OK):
                             print(f"{command} is {path}/{command}")
-                            return
-                    print(f"{command}: not found")
+                            found = True
+                            break
+                    if not found:
+                        print(f"{command}: not found")
                 else:
                     return
         elif input_command == "exit":
