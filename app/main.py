@@ -15,7 +15,6 @@ def main():
             command = input_command[5:].strip()
             if command in builtin_commands:
                 print(f"{command} is a shell builtin")
-                return
             else:
                 path_string = os.environ.get("PATH")
                 if path_string:
