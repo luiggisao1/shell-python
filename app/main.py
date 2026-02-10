@@ -1,4 +1,6 @@
 import os
+import shutil
+import subprocess
 import sys
 
 
@@ -32,7 +34,11 @@ def main():
         elif input_command == "exit":
             return
         else:
-            print(f"{input_command}: command not found")
+            shell_command = input_command.split(" ")[0]
+            if executable := shutil.which(shell_command):
+                args = input_command.split(" ")[1:]
+                result = subprocess.run([executable, *args])
+                print(result.stdout)
 
 
 if __name__ == "__main__":
