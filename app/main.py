@@ -18,6 +18,8 @@ def main():
                 print(f"{command}: not found")
         elif input_command == "exit":
             return
+        else:
+            print(f"{input_command}: command not found")
 
 
 if __name__ == "__main__":
