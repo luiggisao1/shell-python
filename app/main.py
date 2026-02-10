@@ -3,11 +3,14 @@ import sys
 
 def main():
     # TODO: Uncomment the code below to pass the first stag
-
-    while True:
+    condition = True
+    while condition:
         sys.stdout.write("$ ")
         command = input()
-        print(f"{command}: command not found")
+        if command == "exit":
+            condition = False
+        else:
+            print(f"{command}: command not found")
 
 
 if __name__ == "__main__":
