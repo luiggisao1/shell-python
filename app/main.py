@@ -9,6 +9,8 @@ def main():
         command = input()
         if command == "exit":
             condition = False
+        elif command.startswith("echo"):
+            print(f"{command.split('echo')[1].strip()}")
         else:
             print(f"{command}: command not found")
 
