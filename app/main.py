@@ -13,6 +13,8 @@ def main():
             value = input_command[5:]
 
             print(f"{value}")
+        elif input_command == "pwd":
+            print(os.getcwd())
         elif input_command.startswith("type"):
             command = input_command[5:].strip()
             if command in builtin_commands:
@@ -35,10 +37,9 @@ def main():
             return
         else:
             shell_command = input_command.split(" ")[0]
-            if executable := shutil.which(shell_command):
+            if shutil.which(shell_command):
                 args = input_command.split(" ")[1:]
-                result = subprocess.run([shell_command, *args])
-                # print(result.stdout)
+                subprocess.run([shell_command, *args])
             else:
                 print(f"{shell_command}: command not found")
 
