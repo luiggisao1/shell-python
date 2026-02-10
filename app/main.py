@@ -39,6 +39,8 @@ def main():
                 args = input_command.split(" ")[1:]
                 result = subprocess.run([shell_command, *args])
                 # print(result.stdout)
+            else:
+                print(f"{shell_command}: command not found")
 
 
 if __name__ == "__main__":
