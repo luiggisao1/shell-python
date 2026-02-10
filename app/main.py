@@ -2,17 +2,22 @@ import sys
 
 
 def main():
-    # TODO: Uncomment the code below to pass the first stag
-    condition = True
     builtin_commands = ["echo", "exit", "type"]
-    while condition:
+    while True:
         sys.stdout.write("$ ")
-        command = input().split(" ")[1].strip()
+        input_command = input()
+        if input_command.startswith("echo"):
+            value = input_command[5:]
 
-        if command in builtin_commands:
-            print(f"{command} is a shell builtin")
-        else:
-            print(f"{command}: not found")
+            print(f"{value}")
+        elif input_command.startswith("type"):
+            command = input_command[5:].strip()
+            if command in builtin_commands:
+                print(f"{command} is a shell builtin")
+            else:
+                print(f"{command}: not found")
+        elif input_command == "exit":
+            return
 
 
 if __name__ == "__main__":
