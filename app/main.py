@@ -1,3 +1,4 @@
+import os
 import sys
 
 
@@ -14,8 +15,16 @@ def main():
             command = input_command[5:].strip()
             if command in builtin_commands:
                 print(f"{command} is a shell builtin")
+                return
             else:
-                print(f"{command}: not found")
+                path_string = os.environ.get("PATH")
+                if path_string:
+                    paths = path_string.split(os.pathsep)
+                    for path in paths:
+                        if os.access(path + f"/{command}", os.X_OK):
+                            print(f"{command} is {path}/{command}")
+                            return
+                    print(f"{command}: not found")
         elif input_command == "exit":
             return
         else:
