@@ -37,7 +37,7 @@ def main():
             shell_command = input_command.split(" ")[0]
             if executable := shutil.which(shell_command):
                 args = input_command.split(" ")[1:]
-                result = subprocess.run([executable, *args])
+                result = subprocess.run([shell_command, *args])
                 print(result.stdout)
 
 
